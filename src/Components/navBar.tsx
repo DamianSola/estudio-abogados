@@ -1,84 +1,118 @@
-'use client';
-import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { Scale, X, Menu } from 'lucide-react';
-import ThemeToggle from './Themetoggle';
-import logoGrandeDark from '../../public/logoDark.png';
-import logoGrandeLigth from '../../public/logoLigth.png';
-import logoviejoDark from '../../public/logoViejoDark.png';
-import logoviejoLigth from '../../public/logoViejoLigth.png';
-import Image from 'next/image';
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
+import logoviejoDark from "../../public/logoViejoDark.png";
+import logoviejoLigth from "../../public/logoViejoLigth.png";
+import { navegacion } from "@/src/data/estudio";
+import ThemeToggle from "./Themetoggle";
+
 export default function NavBar() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
 
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const router = useRouter();
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [pathname]);
 
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isMenuOpen]);
 
-    const handleNavigation = (path: string) => {
-        router.push(path);
-        setIsMenuOpen(false);
-    }
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
 
-    return (
-        <div className="container mx-auto px-4 bg-white dark:bg-[#2a2a2a] sm:px-6 lg:px-8 py-4">
-            <div className="flex items-center justify-between">
-                 <div className="flex items-center space-x-3">
+  return (
+    <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--surface)]/95 backdrop-blur-md">
+      <div className="shell flex items-center justify-between gap-4 py-3">
+        <Link href="/" className="shrink-0">
+          <Image
+            src={logoviejoLigth}
+            alt="SNS Abogados"
+            width={120}
+            height={160}
+            className="h-auto w-14 sm:w-16 dark:hidden"
+          />
+          <Image
+            src={logoviejoDark}
+            alt="SNS Abogados"
+            width={120}
+            height={160}
+            className="hidden h-auto w-14 sm:w-16 dark:block"
+          />
+        </Link>
 
-                        {/* <Image src={logoGrandeLigth} width={100} height={100} alt="Logo" className="w-60 h-auto block dark:hidden" />
-                        <Image src={logoGrandeDark} width={100} height={100} alt="Logo" className="w-60 h-auto hidden dark:block" /> */}
-                        <Image src={logoviejoLigth} width={100} height={100} alt="Logo" className="w-16 md:w-24 h-auto block dark:hidden" />
-                        <Image src={logoviejoDark} width={100} height={100} alt="Logo" className="w-16 md:w-28 h-auto hidden dark:block" />
-                </div>
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Principal">
+          {navegacion.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`border-b pb-1 text-[0.75rem] font-semibold tracking-[0.16em] uppercase transition-colors ${
+                  active
+                    ? "border-[var(--ink)] text-[var(--ink)]"
+                    : "border-transparent text-[var(--ink-soft)] hover:text-[var(--ink)]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+          <ThemeToggle />
+          <Link href="/Consulta" className="btn btn-primary">
+            Consulta
+          </Link>
+        </nav>
 
-                {/* Desktop Navigation */}
-                <nav className="hidden lg:flex items-center space-x-8">
-                    {['Inicio', 'Nosotros', 'Asociados'].map((item) => (
-                        <a
-                            key={item}
-                            href={`${item === 'Inicio' ? '/' : item}`}
-                            className="text-sm font-medium tracking-wider hover:text-[#2a2a2a] dark:hover:text-white transition-colors duration-200"
-                        >
-                            {item}
-                        </a>
-                    ))}
-                    <ThemeToggle />
-                    <button 
-                        onClick={() => handleNavigation('/Consulta')}
-                        className="px-6 py-2 bg-[#434343] dark:bg-[#e0e0e0] text-white dark:text-[#2a2a2a] text-sm font-medium hover:opacity-90 transition-opacity">
-                        Consulta
-                    </button>
-                </nav>
-
-                {/* Mobile Menu Button */}
-                <div className="flex items-center space-x-4 lg:hidden">
-                    <ThemeToggle />
-                    <button onClick={() => setIsMenuOpen(!isMenuOpen)}>
-                        {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-                    </button>
-                </div>
-            </div>
-
-            {/* Mobile Menu */}
-            {isMenuOpen && (
-                <div className="lg:hidden mt-4 pb-4 border-t border-[#e8e8e8] dark:border-[#404040] pt-4">
-                    <div className="flex flex-col space-y-4">
-                        {['Inicio', 'Nosotros', 'Asociados'].map((item) => (
-                            <a
-                                key={item}
-                                href={`${item === 'Inicio' ? '/' : item}`}
-                                className="py-2 hover:text-[#2a2a2a] dark:hover:text-white transition-colors"
-                            >
-                                {item}
-                            </a>
-                        ))}
-                        <button
-                            onClick={() => handleNavigation('/Consulta')}
-                            className="py-3 bg-[#434343] dark:bg-[#e0e0e0] text-white dark:text-[#2a2a2a] font-medium rounded">
-                            Solicitar Consulta
-                        </button>
-                    </div>
-                </div>
-            )}
+        <div className="flex items-center gap-3 lg:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="inline-flex h-10 w-10 items-center justify-center border border-[var(--line)] text-[var(--ink)]"
+            aria-expanded={isMenuOpen}
+            aria-controls="menu-movil"
+            onClick={() => setIsMenuOpen((open) => !open)}
+          >
+            {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            <span className="sr-only">{isMenuOpen ? "Cerrar menú" : "Abrir menú"}</span>
+          </button>
         </div>
-    )
+      </div>
+
+      {isMenuOpen ? (
+        <nav id="menu-movil" className="border-t border-[var(--line)] lg:hidden" aria-label="Principal">
+          <div className="shell flex flex-col py-2">
+            {navegacion.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`border-b border-[var(--line)] py-4 text-[0.8rem] font-semibold tracking-[0.16em] uppercase ${
+                    active ? "text-[var(--ink)]" : "text-[var(--ink-soft)]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            <Link href="/Consulta" className="btn btn-primary my-4">
+              Solicitar Consulta
+            </Link>
+          </div>
+        </nav>
+      ) : null}
+    </header>
+  );
 }

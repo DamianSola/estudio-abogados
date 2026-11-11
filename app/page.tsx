@@ -1,107 +1,151 @@
-'use client'
-
-import { Menu, X, Phone, Mail, MapPin, ChevronRight } from 'lucide-react';
+import Image from "next/image";
+import Link from "next/link";
 import Servicios from "@/src/Components/Servicios";
-import { useRouter } from 'next/navigation';
-import NavBar from '@/src/Components/navBar';
+import { estudio, telefonosLista } from "@/src/data/estudio";
 
+const principios = [
+  {
+    title: "Ética",
+    text: "Una misma visión del ejercicio profesional, con reserva y responsabilidad sobre cada asunto.",
+  },
+  {
+    title: "Profesionalismo",
+    text: "Litigios judiciales y extrajudiciales, arbitrajes, mediaciones y asesoramiento preventivo.",
+  },
+  {
+    title: "Excelencia",
+    text: "Atención personalizada y un enfoque concreto para cada cliente.",
+  },
+];
 
 export default function EstudioJuridicoLanding() {
-
-    const router = useRouter();
-
-
   return (
-
-    <div className=" min-h-screen bg-[#fafafa] dark:bg-[#1a1a1a] text-[#434343] dark:text-[#e0e0e0] transition-colors duration-300">
-      
-      {/* Hero Section */}
-    <section className="relative min-h-[90vh] overflow-hidden">
-  <div className="absolute inset-0">
-    <div className="absolute inset-0 bg-[url('/hero.jpg')] 
-                   bg-cover bg-center bg-no-repeat"></div>
-    
-    <div className="absolute inset-0 
-                   bg-gradient-to-r from-[#434343]/60 via-[#434343]/40 to-transparent
-                   dark:from-[#2a2a2a]/70 dark:via-[#2a2a2a]/50 dark:to-transparent"></div>
-    
-    <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-5"></div>
-  </div>
-  
-  {/* Contenedor principal con flex para alinear al fondo */}
-  <div className="relative h-full min-h-[90vh] flex flex-col">
-    {/* Espacio que empuja los botones hacia abajo */}
-    <div className="flex-grow"></div>
-    
-    {/* Botones en la esquina inferior izquierda */}
-    <div className="px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12 md:pb-16">
-      <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
-        <button className="px-8 py-4 bg-white dark:bg-[#e0e0e0] 
-                         text-[#434343] dark:text-[#2a2a2a] font-medium 
-                         hover:opacity-90 transition-all hover:scale-[1.02]
-                         flex items-center justify-center rounded-lg
-                         shadow-lg hover:shadow-xl
-                         min-w-[200px] sm:min-w-[220px]
-                         backdrop-blur-sm"
-                         onClick={() => router.push('/Consulta')}>
-          Solicitar Consulta 
-          <ChevronRight className="ml-2 w-5 h-5" />
-        </button>
-        <button className="px-8 py-4 border-2 border-white/40 dark:border-[#e0e0e0]/40 
-                         text-white dark:text-[#e0e0e0] 
-                         hover:bg-white/10 dark:hover:bg-[#e0e0e0]/10 
-                         transition-all hover:scale-[1.02] rounded-lg
-                         shadow-lg hover:shadow-xl
-                         min-w-[200px] sm:min-w-[220px]
-                         backdrop-blur-sm">
-          Conocer el Equipo
-        </button>
-      </div>
-    </div>
-  </div>
-</section>
-  
-  <Servicios />
-
-      {/* Contacto */}
-      <section className="py-20 bg-[#f5f5f5] dark:bg-[#1f1f1f]">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-serif font-light mb-4">Contacto</h2>
-              <p className="text-[#666] dark:text-[#a0a0a0]">
-                Estamos aquí para ayudarle en sus necesidades legales
-              </p>
+    <div>
+      <section className="border-b border-[var(--line)]">
+        <div className="shell grid items-center gap-10 py-12 md:py-16 lg:grid-cols-12 lg:gap-14 lg:py-20">
+          <div className="lg:col-span-5">
+            <p className="kicker">{estudio.descripcion}</p>
+            <h1 className="display mt-4 text-[2.7rem] sm:text-5xl lg:text-[3.5rem]">
+              {estudio.nombre}
+            </h1>
+            <p className="lede mt-6">
+              Ponemos el foco en el asesoramiento jurídico personalizado. Litigios,
+              mediaciones y prevención, con un equipo especializado en las distintas
+              áreas del derecho.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href="/Consulta" className="btn btn-primary">
+                Solicitar Consulta
+              </Link>
+              <Link href="/Asociados" className="btn btn-secondary">
+                Conocer el Equipo
+              </Link>
             </div>
+          </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="text-center p-6">
-                <div className="w-12 h-12 bg-[#434343] dark:bg-[#e0e0e0] rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Phone className="w-6 h-6 text-white dark:text-[#434343]" />
-                </div>
-                <h3 className="font-serif font-semibold mb-2">Teléfono</h3>
-                <p className="text-[#666] dark:text-[#a0a0a0]">+1 (555) 123-4567</p>
-              </div>
-
-              <div className="text-center p-6">
-                <div className="w-12 h-12 bg-[#434343] dark:bg-[#e0e0e0] rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Mail className="w-6 h-6 text-white dark:text-[#434343]" />
-                </div>
-                <h3 className="font-serif font-semibold mb-2">Email</h3>
-                <p className="text-[#666] dark:text-[#a0a0a0]">contacto@estudiojuridico.com</p>
-              </div>
-
-              <div className="text-center p-6">
-                <div className="w-12 h-12 bg-[#434343] dark:bg-[#e0e0e0] rounded-full flex items-center justify-center mx-auto mb-4">
-                  <MapPin className="w-6 h-6 text-white dark:text-[#434343]" />
-                </div>
-                <h3 className="font-serif font-semibold mb-2">Oficina</h3>
-                <p className="text-[#666] dark:text-[#a0a0a0]">Av. Principal 123, Ciudad</p>
-              </div>
-            </div>
+          <div className="border border-[var(--line)] bg-[var(--surface-2)] lg:col-span-7">
+            <Image
+              src="/hero.jpg"
+              alt="Socios de SNS Abogados en el estudio"
+              width={1600}
+              height={1000}
+              priority
+              className="h-auto w-full"
+              sizes="(min-width: 1024px) 55vw, 100vw"
+            />
           </div>
         </div>
       </section>
-    </div>   
+
+      <section aria-label="Principios">
+        <ul className="shell grid md:grid-cols-3">
+          {principios.map((principio, index) => (
+            <li
+              key={principio.title}
+              className={`py-8 md:px-8 md:py-10 ${
+                index > 0 ? "border-t border-[var(--line)] md:border-t-0 md:border-l" : "md:pl-0"
+              } ${index === principios.length - 1 ? "md:pr-0" : ""}`}
+            >
+              <h2 className="font-serif text-2xl text-[var(--ink)]">{principio.title}</h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--ink-soft)]">{principio.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <Servicios />
+
+      <section className="border-b border-[var(--line)]">
+        <div className="shell grid gap-8 py-16 md:grid-cols-12 md:py-24">
+          <h2 className="display text-3xl md:col-span-5 md:text-4xl">
+            Una misma visión del ejercicio profesional
+          </h2>
+          <div className="md:col-span-6 md:col-start-7">
+            <p className="text-[1.02rem] leading-relaxed text-[var(--ink)]">
+              Somos una organización constituida por profesionales expertos en las distintas
+              áreas del derecho con una misma visión y ética del ejercicio profesional,
+              poniendo el foco en el asesoramiento jurídico personalizado.
+            </p>
+            <p className="mt-4 leading-relaxed text-[var(--ink-soft)]">
+              Nuestro equipo se especializa en litigios judiciales y extrajudiciales,
+              arbitrajes y mediaciones, y el Asesoramiento Jurídico Preventivo e Integral
+              de todas las áreas del Derecho.
+            </p>
+            <Link
+              href="/Nosotros"
+              className="mt-8 inline-block border-b border-[var(--ink)] pb-0.5 text-[0.75rem] font-semibold tracking-[0.14em] uppercase"
+            >
+              El estudio
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="contacto-titulo">
+        <div className="shell grid gap-10 py-16 md:py-24 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <p className="kicker">Estudio</p>
+            <h2 id="contacto-titulo" className="display mt-3 text-3xl md:text-4xl">
+              Contacto
+            </h2>
+            <p className="lede mt-4 text-base">
+              Estamos aquí para ayudarle en sus necesidades legales.
+            </p>
+            <p className="mt-6 text-sm leading-relaxed text-[var(--ink)]">{estudio.horario}</p>
+            <Link href="/Consulta" className="btn btn-primary mt-8">
+              Solicitar Consulta
+            </Link>
+          </div>
+
+          <dl className="divide-y divide-[var(--line)] border-y border-[var(--line)] lg:col-span-8">
+            <div className="grid gap-2 py-5 sm:grid-cols-[9rem_1fr] sm:items-baseline sm:gap-8">
+              <dt className="kicker">Oficina</dt>
+              <dd>{estudio.direccion}</dd>
+            </div>
+            <div className="grid gap-2 py-5 sm:grid-cols-[9rem_1fr] sm:items-baseline sm:gap-8">
+              <dt className="kicker">Email</dt>
+              <dd>
+                <a className="hover:underline underline-offset-4" href={`mailto:${estudio.email}`}>
+                  {estudio.email}
+                </a>
+              </dd>
+            </div>
+            <div className="grid gap-2 py-5 sm:grid-cols-[9rem_1fr] sm:gap-8">
+              <dt className="kicker pt-1">Teléfonos</dt>
+              <dd className="space-y-3">
+                {telefonosLista.map((telefono) => (
+                  <p key={telefono.tel}>
+                    <span className="block text-sm text-[var(--ink-soft)]">{telefono.nombre}</span>
+                    <a className="hover:underline underline-offset-4" href={`tel:${telefono.tel}`}>
+                      {telefono.display}
+                    </a>
+                  </p>
+                ))}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </div>
   );
 }

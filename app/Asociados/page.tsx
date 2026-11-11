@@ -1,237 +1,149 @@
-import { FaPhone, FaEnvelope, FaInstagram, FaLinkedin, FaBriefcase, FaGraduationCap } from 'react-icons/fa';
-import { ChevronRight } from 'lucide-react';
+import Image, { type StaticImageData } from "next/image";
+import { Mail, Phone } from "lucide-react";
 import Leo from "../../public/sns_image.leo.jpg";
 import Simo from "../../public/sns_image.simo.jpg";
 import bollito from "../../public/sns_image.bollito.jpg";
-import Image from 'next/image';
-import NavBar from '@/src/Components/navBar';
+import Masthead from "@/src/Components/Masthead";
+import { estudio, telefonos, whatsappHref } from "@/src/data/estudio";
 
-interface CardAsociadoProps {
-  data: {
-    name: string;
-    field: string;
-    image: string;
-    phone: string;
-    email: string[];
-    instagram?: string;
-    formation: string;
-    experience: string;
-  };
-}
-
-const AsociadosSection = () => {
-  const asociados = [
-    {
-      name: "Dr. Agustín Federico Simó",
-      field: "Socio Fundador",
-      image: 'simo',
-      phone: "+5493871234567",
-      email: ["agustin.simo@snsabogados.com"],
-      instagram: "snsabogados",
-      formation: "Abogado egresado de la Universidad Nacional de Salta. Especialista en Derecho Laboral y Comercial. Mediador certificado por el Ministerio de Justicia.",
-      experience: "Más de 15 años de experiencia en litigios laborales y asesoramiento empresarial. Ha participado en más de 500 juicios laborales y es consultor habitual de importantes empresas de la región."
-    },
-    {
-      name: "Dr. Jorge Pablo Suárez Nelson",
-      field: "Socio Fundador",
-      image: 'bollito',
-      phone: "+5493877654321",
-      email: ["jorge.suarez@snsabogados.com"],
-      instagram: "snsabogados",
-      formation: "Abogado por la Universidad Católica de Salta. Especialista en Derecho Civil y de Familia. Posgrado en Derecho Procesal.",
-      experience: "15 años de trayectoria en derecho de familia y sucesiones. Amplia experiencia en mediaciones familiares y resolución alternativa de conflictos."
-    },
-    {
-      name: "Ab. Leonardo Martín González López",
-      field: "Socio",
-      image: 'leo',
-      phone: "+5493879876543",
-      email: ["leonardo.gonzalez@snsabogados.com"],
-      instagram: "snsabogados",
-      formation: "Abogado por la Universidad Nacional de Salta. Especialista en Derecho Penal y Violencia Familiar.",
-      experience: "10 años de experiencia en derecho penal, con enfoque en defensa técnica y representación de víctimas. Ha actuado en importantes causas judiciales de la provincia."
-    }
-  ];
-
-  return (
-       
-    <section className="py-24 md:py-32 bg-white dark:bg-[#0a0a0a] relative overflow-hidden">
-      {/* Elementos decorativos sutiles */}
-      <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-[0.02] dark:opacity-[0.03]"></div>
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#434343]/20 to-transparent 
-                    dark:via-[#e0e0e0]/20"></div>
-      
-      <div className="relative container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Encabezado de sección */}
-        <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full 
-                        bg-[#434343]/5 dark:bg-[#e0e0e0]/5 mb-6">
-            <FaBriefcase className="w-8 h-8 text-[#434343]/70 dark:text-[#e0e0e0]/70" />
-          </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-light text-[#434343] 
-                       dark:text-[#f0f0f0] mb-6">
-            Nuestros <span className="font-semibold">Asociados</span>
-          </h2>
-          <div className="w-24 h-0.5 bg-gradient-to-r from-[#434343]/30 to-transparent 
-                        dark:from-[#e0e0e0]/30 mx-auto mb-6"></div>
-        </div>
-
-        {/* Grid de Cards - Asociados */}
-        <div className="grid lg:grid-cols-3 gap-8 md:gap-10">
-          {asociados.map((asociado, index) => (
-            <CardAsociado key={index} data={asociado} />
-          ))}
-        </div>
-
-      </div>
-    </section>
-  );
+type Asociado = {
+  name: string;
+  field: string;
+  image: StaticImageData;
+  phone: string;
+  phoneDisplay: string;
+  email: string[];
+  instagram?: string;
+  formation: string;
+  experience: string;
 };
 
-// Componente CardAsociado individual
-const CardAsociado = ({ data }: CardAsociadoProps) => {
-  const { name, field, image, phone, email, formation, instagram, experience } = data;
-  
-  const imagePath = image === 'simo' ? Simo : image === 'bollito' ? bollito : Leo;
+const asociados: Asociado[] = [
+  {
+    name: "Dr. Agustín Federico Simó",
+    field: "Socio Fundador",
+    image: Simo,
+    phone: telefonos.simo.tel,
+    phoneDisplay: telefonos.simo.display,
+    email: ["agustin.simo@snsabogados.com"],
+    instagram: estudio.instagram,
+    formation:
+      "Abogado egresado de la Universidad Nacional de Salta. Especialista en Derecho Laboral y Comercial. Mediador certificado por el Ministerio de Justicia.",
+    experience:
+      "Más de 15 años de experiencia en litigios laborales y asesoramiento empresarial. Ha participado en más de 500 juicios laborales y es consultor habitual de importantes empresas de la región.",
+  },
+  {
+    name: "Dr. Jorge Pablo Suárez Nelson",
+    field: "Socio Fundador",
+    image: bollito,
+    phone: telefonos.suarez.tel,
+    phoneDisplay: telefonos.suarez.display,
+    email: ["jorge.suarez@snsabogados.com"],
+    instagram: estudio.instagram,
+    formation:
+      "Abogado por la Universidad Católica de Salta. Especialista en Derecho Civil y de Familia. Posgrado en Derecho Procesal.",
+    experience:
+      "15 años de trayectoria en derecho de familia y sucesiones. Amplia experiencia en mediaciones familiares y resolución alternativa de conflictos.",
+  },
+  {
+    name: "Ab. Leonardo Martín González López",
+    field: "Socio",
+    image: Leo,
+    phone: telefonos.gonzalez.tel,
+    phoneDisplay: telefonos.gonzalez.display,
+    email: ["leonardo.gonzalez@snsabogados.com"],
+    instagram: estudio.instagram,
+    formation:
+      "Abogado por la Universidad Nacional de Salta. Especialista en Derecho Penal y Violencia Familiar.",
+    experience:
+      "10 años de experiencia en derecho penal, con enfoque en defensa técnica y representación de víctimas. Ha actuado en importantes causas judiciales de la provincia.",
+  },
+];
 
+const AsociadosSection = () => {
   return (
-    <div className="group bg-white dark:bg-[#1a1a1a] rounded-2xl 
-                  border border-[#434343]/10 dark:border-[#e0e0e0]/10
-                  hover:border-[#434343]/30 dark:hover:border-[#e0e0e0]/30
-                  transition-all duration-500 hover:-translate-y-2
-                  hover:shadow-2xl dark:hover:shadow-2xl dark:hover:shadow-black/30
-                  overflow-hidden flex flex-col h-full">
-      
-      {/* Cabecera con imagen */}
-      <div className="relative h-[300px] overflow-hidden bg-[#f8f8f8] dark:bg-[#0f0f0f]">
-        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent 
-                      opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"></div>
-        <Image 
-          src={imagePath} 
-          alt={name}
-          fill
-          className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-        />
-        
-      </div>
+    <div>
+      <Masthead
+        kicker="El estudio"
+        title="Nuestros Asociados"
+        lead="Los socios que conducen el asesoramiento del estudio, con trayectoria en las distintas ramas del derecho."
+      />
 
-      {/* Contenido de la card */}
-      <div className="p-8 flex flex-col flex-grow">
-        {/* Nombre y cargo */}
-        <div className="mb-6">
-          <h3 className="text-2xl font-serif font-semibold text-[#434343] dark:text-[#f0f0f0] 
-                       mb-3 leading-tight">
-            {name}
-          </h3>
-          <div className="w-12 h-0.5 bg-gradient-to-r from-[#434343]/40 to-transparent 
-                        dark:from-[#e0e0e0]/40"></div>
-        </div>
+      <section className="shell py-14 md:py-20">
+        <ul className="grid gap-10 md:grid-cols-2 xl:grid-cols-3">
+          {asociados.map((asociado) => (
+            <li key={asociado.name}>
+              <article className="flex h-full flex-col border border-[var(--line)] bg-[var(--surface)]">
+                <div className="relative aspect-[4/5] overflow-hidden bg-[var(--surface-2)]">
+                  <Image
+                    src={asociado.image}
+                    alt={asociado.name}
+                    fill
+                    className="object-cover object-top"
+                    sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 100vw"
+                  />
+                </div>
 
-        {/* Formación */}
-        {formation && (
-          <div className="mb-5">
-            <div className="flex items-center mb-3">
-              <FaGraduationCap className="w-4 h-4 text-[#434343]/50 dark:text-[#e0e0e0]/50 mr-2" />
-              <span className="text-xs font-medium tracking-wider uppercase text-[#434343]/60 
-                             dark:text-[#e0e0e0]/60">
-                Formación
-              </span>
-            </div>
-            <p className="text-sm text-[#434343]/80 dark:text-[#e0e0e0]/80 leading-relaxed">
-              {formation}
-            </p>
-          </div>
-        )}
+                <div className="flex flex-1 flex-col px-6 py-7 md:px-7">
+                  <p className="kicker">{asociado.field}</p>
+                  <h2 className="mt-2 font-serif text-[1.65rem] leading-tight text-[var(--ink)]">
+                    {asociado.name}
+                  </h2>
 
-        {/* Experiencia */}
-        <div className="mb-8 flex-grow">
-          <div className="flex items-center mb-3">
-            <FaBriefcase className="w-4 h-4 text-[#434343]/50 dark:text-[#e0e0e0]/50 mr-2" />
-            <span className="text-xs font-medium tracking-wider uppercase text-[#434343]/60 
-                           dark:text-[#e0e0e0]/60">
-              Experiencia
-            </span>
-          </div>
-          <p className="text-sm text-[#434343]/80 dark:text-[#e0e0e0]/80 leading-relaxed line-clamp-3">
-            {experience}
-          </p>
-        </div>
+                  <div className="mt-6">
+                    <p className="kicker">Formación</p>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--ink)]">{asociado.formation}</p>
+                  </div>
 
-        {/* Separador */}
-        <div className="border-t border-[#434343]/10 dark:border-[#e0e0e0]/10 my-6"></div>
+                  <div className="mt-5 flex-1">
+                    <p className="kicker">Experiencia</p>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--ink)]">{asociado.experience}</p>
+                  </div>
 
-        {/* Contacto */}
-        <div className="space-y-3">
-          {/* Email */}
-          {email && email.map((e, i) => (
-            <div key={i} className="flex items-center text-sm group/contact">
-              <div className="w-8 h-8 rounded-full bg-[#434343]/5 dark:bg-[#e0e0e0]/5 
-                            flex items-center justify-center mr-3 group-hover/contact:bg-[#434343]/10 
-                            dark:group-hover/contact:bg-[#e0e0e0]/10 transition-colors">
-                <FaEnvelope className="w-3.5 h-3.5 text-[#434343]/70 dark:text-[#e0e0e0]/70" />
-              </div>
-              <a 
-                href={`mailto:${e}`} 
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#434343]/80 dark:text-[#e0e0e0]/80 hover:text-[#434343] 
-                         dark:hover:text-[#e0e0e0] transition-colors border-b border-transparent 
-                         hover:border-[#434343]/30 dark:hover:border-[#e0e0e0]/30 pb-0.5">
-                {e}
-              </a>
-            </div>
+                  <div className="mt-6 space-y-3 border-t border-[var(--line)] pt-5 text-sm">
+                    {asociado.email.map((email) => (
+                      <a
+                        key={email}
+                        href={`mailto:${email}`}
+                        className="flex items-start gap-3 hover:underline underline-offset-4"
+                      >
+                        <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ink-soft)]" strokeWidth={1.5} aria-hidden />
+                        <span className="break-all">{email}</span>
+                      </a>
+                    ))}
+                    <a
+                      href={`tel:${asociado.phone}`}
+                      className="flex items-start gap-3 hover:underline underline-offset-4"
+                    >
+                      <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ink-soft)]" strokeWidth={1.5} aria-hidden />
+                      <span>{asociado.phoneDisplay}</span>
+                    </a>
+                    {asociado.instagram ? (
+                      <a
+                        href={`https://www.instagram.com/${asociado.instagram}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block pl-7 text-[var(--ink-soft)] hover:text-[var(--ink)] hover:underline underline-offset-4"
+                      >
+                        @{asociado.instagram}
+                      </a>
+                    ) : null}
+                  </div>
+
+                  <a
+                    href={whatsappHref(asociado.phone)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary mt-7 w-full"
+                  >
+                    Contactar
+                  </a>
+                </div>
+              </article>
+            </li>
           ))}
-
-          {/* Teléfono */}
-          <div className="flex items-center text-sm group/contact">
-            <div className="w-8 h-8 rounded-full bg-[#434343]/5 dark:bg-[#e0e0e0]/5 
-                          flex items-center justify-center mr-3 group-hover/contact:bg-[#434343]/10 
-                          dark:group-hover/contact:bg-[#e0e0e0]/10 transition-colors">
-              <FaPhone className="w-3.5 h-3.5 text-[#434343]/70 dark:text-[#e0e0e0]/70" />
-            </div>
-            <a 
-              href={`https://wa.me/${phone}?text=Hola%20me%20comunico%20desde%20la%20web%20de%20SNS%20Abogados`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#434343]/80 dark:text-[#e0e0e0]/80 hover:text-[#434343] 
-                       dark:hover:text-[#e0e0e0] transition-colors border-b border-transparent 
-                       hover:border-[#434343]/30 dark:hover:border-[#e0e0e0]/30 pb-0.5">
-              {phone}
-            </a>
-          </div>
-
-          {/* Instagram */}
-          {instagram && (
-            <div className="flex items-center text-sm group/contact">
-              <div className="w-8 h-8 rounded-full bg-[#434343]/5 dark:bg-[#e0e0e0]/5 
-                            flex items-center justify-center mr-3 group-hover/contact:bg-[#434343]/10 
-                            dark:group-hover/contact:bg-[#e0e0e0]/10 transition-colors">
-                <FaInstagram className="w-3.5 h-3.5 text-[#434343]/70 dark:text-[#e0e0e0]/70" />
-              </div>
-              <a 
-                href={`https://www.instagram.com/${instagram}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#434343]/80 dark:text-[#e0e0e0]/80 hover:text-[#434343] 
-                       dark:hover:text-[#e0e0e0] transition-colors border-b border-transparent 
-                       hover:border-[#434343]/30 dark:hover:border-[#e0e0e0]/30 pb-0.5">
-                @{instagram}
-              </a>
-            </div>
-          )}
-        </div>
-
-        {/* Botón de contacto directo */}
-        <button className="mt-8 w-full px-6 py-3 bg-[#434343] dark:bg-[#e0e0e0] 
-                         text-white dark:text-[#434343] font-medium 
-                         hover:opacity-90 transition-all duration-300 
-                         rounded-lg flex items-center justify-center group/btn
-                         text-sm tracking-wide">
-          <span>Contactar</span>
-          <ChevronRight className="ml-2 w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
-        </button>
-      </div>
+        </ul>
+      </section>
     </div>
   );
 };
